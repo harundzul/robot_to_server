@@ -1,0 +1,100 @@
+syntax = "proto3";
+
+package ros_stream;
+
+service Stream {
+  // Streams sensor data from client to server
+  rpc StreamSensorData(stream SensorDataRequest) returns (StreamSummary);
+}
+
+message ImuData {
+  double orientation_x = 1;
+  double orientation_y = 2;
+  double orientation_z = 3;
+  double orientation_w = 4;
+  repeated double orientation_covariance = 5;
+  double angular_velocity_x = 6;
+  double angular_velocity_y = 7;
+  double angular_velocity_z = 8;
+  repeated double angular_velocity_covariance = 9;
+  double linear_acceleration_x = 10;
+  double linear_acceleration_y = 11;
+  double linear_acceleration_z = 12;
+  repeated double linear_acceleration_covariance = 13;
+}
+
+message PointField {
+  string name = 1;
+  uint32 offset = 2;
+  uint32 datatype = 3;
+  uint32 count = 4;
+}
+
+message PointCloud2Data {
+  // A representation of sensor_msgs/PointCloud2
+  uint32 height = 1;
+  uint32 width = 2;
+  repeated PointField fields = 3;
+  bool is_bigendian = 4;
+  uint32 point_step = 5;
+  uint32 row_step = 6;
+  bytes data = 7;
+  bool is_dense = 8;
+}
+
+message NavSatFixData {
+  double latitude = 1;
+  double longitude = 2;
+  double altitude = 3;
+  // position_covariance is a 9-element array
+  repeated double position_covariance = 4;
+}
+
+message OdometryData {
+  // From pose.pose
+  double pos_x = 1;
+  double pos_y = 2;
+  double pos_z = 3;
+  double orient_x = 4;
+  double orient_y = 5;
+  double orient_z = 6;
+  double orient_w = 7;
+  repeated double pose_covariance = 8;
+  // From twist.twist
+  double linear_x = 9;
+  double linear_y = 10;
+  double linear_z = 11;
+  double angular_x = 12;
+  double angular_y = 13;
+  double angular_z = 14;
+  repeated double twist_covariance = 15;
+}
+
+message TwistStampedData {
+  // From twist.twist
+  double linear_x = 1;
+  double linear_y = 2;
+  double linear_z = 3;
+  double angular_x = 4;
+  double angular_y = 5;
+  double angular_z = 6;
+  repeated double covariance = 7;
+}
+
+message SensorDataRequest {
+  string sensor_id = 1;
+  int64 timestamp_sec = 2;
+  uint32 timestamp_nanosec = 3;
+  oneof data_payload {
+    ImuData imu_data = 4;
+    PointCloud2Data pointcloud_data = 5;
+    NavSatFixData navsat_fix_data = 6;
+    OdometryData odometry_data = 7;
+    TwistStampedData twist_data = 8;
+  }
+}
+
+message StreamSummary {
+  int32 points_received = 1;
+  string summary_message = 2;
+}
