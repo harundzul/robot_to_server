@@ -2,6 +2,8 @@
 
 This repository implements a high-performance communication bridge between a ROS 2 environment and a remote server. It features a ROS 2 node that reads data from a provided rosbag and streams it to a gRPC server.
 
+- Youtube Link: [ROS2 + gRPC](https://youtu.be/-OMFHO7QaqI)
+
 ## Dataset(Rosbag)
 
 The project utilizes the following recording:
